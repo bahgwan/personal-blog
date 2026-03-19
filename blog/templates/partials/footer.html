@@ -1,0 +1,31 @@
+{% load static %}
+<footer class="footer-custom mt-5 py-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h5 class="fw-bold mb-3">Personal Blog</h5>
+                <p class="text-muted">Sharing thoughts, ideas, and experiences through the power of words.</p>
+            </div>
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h5 class="fw-bold mb-3">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="{% url 'blog:home' %}" class="text-decoration-none">Home</a></li>
+                    <li class="mb-2"><a href="{% url 'blog:contact' %}" class="text-decoration-none">Contact</a></li>
+                    {% if user.is_authenticated %}
+                        <li class="mb-2"><a href="{% url 'blog:post_create' %}" class="text-decoration-none">Create Post</a></li>
+                        <li class="mb-2"><a href="{% url 'blog:user_profile' username=user.username %}" class="text-decoration-none">My Profile</a></li>
+                    {% else %}
+                        <li class="mb-2"><a href="{% url 'blog:login' %}" class="text-decoration-none">Login</a></li>
+                        <li class="mb-2"><a href="{% url 'blog:register' %}" class="text-decoration-none">Register</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <p class="text-muted mb-0">&copy; {% now "Y" %} Personal Blog. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>

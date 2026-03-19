@@ -1,0 +1,119 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block title %}{% if post %}Edit{% else %}Create{% endif %} Post - Personal Blog{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">{% if post %}Edit{% else %}Create{% endif %} Post</h3>
+                </div>
+                <div class="card-body">
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger" role="alert">
+                            <ul class="mb-0">
+                                {% for error in form.non_field_errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    <form method="post" enctype="multipart/form-data" id="post-form">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.title.id_for_label }}" class="form-label">Title</label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <div class="text-danger small">{{ form.title.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.content.id_for_label }}" class="form-label">Content</label>
+                        {{ form.content }}
+                        {% if form.content.errors %}
+                            <div class="text-danger small">{{ form.content.errors }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.category.id_for_label }}" class="form-label">Category (Optional)</label>
+                            {{ form.category }}
+                            {% if form.category.errors %}
+                                <div class="text-danger small">{{ form.category.errors }}</div>
+                            {% endif %}
+                            <small class="form-text text-muted">Go to <a href="/admin/blog/category/add/" target="_blank">Admin Panel</a> to create categories if none exist.</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.tags.id_for_label }}" class="form-label">Tags (Optional)</label>
+                            {{ form.tags }}
+                            {% if form.tags.errors %}
+                                <div class="text-danger small">{{ form.tags.errors }}</div>
+                            {% endif %}
+                            <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple tags. Go to <a href="/admin/blog/tag/add/" target="_blank">Admin Panel</a> to create tags if none exist.</small>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ form.image.id_for_label }}" class="form-label">Image (Optional)</label>
+                        {{ form.image }}
+                        {% if form.image.errors %}
+                            <div class="text-danger small">{{ form.image.errors }}</div>
+                        {% endif %}
+                        {% if post and post.image %}
+                            <div class="mt-2">
+                                <small class="text-muted">Current image:</small><br>
+                                <img src="{{ post.image.url }}" alt="Current image" class="img-thumbnail mt-2" style="max-width: 200px;">
+                            </div>
+                        {% endif %}
+                        <small class="form-text text-muted">Upload an image for your post (JPG, PNG, GIF)</small>
+                    </div>
+                    <div class="mb-3 form-check">
+                        {{ form.featured }}
+                        <label class="form-check-label" for="{{ form.featured.id_for_label }}">
+                            Feature this post on the home page
+                        </label>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-2"></i>{% if post %}Update{% else %}Create{% endif %} Post
+                        </button>
+                        <a href="{% if post %}{{ post.get_absolute_url }}{% else %}{% url 'blog:home' %}{% endif %}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation
+document.addEventListener('DOMContentLoaded', function() {
+    const postForm = document.getElementById('post-form');
+    if (postForm) {
+        postForm.addEventListener('submit', function(e) {
+            // Use proper DOM selectors instead of template variables
+            const titleField = postForm.querySelector('input[name="title"]');
+            const contentField = postForm.querySelector('textarea[name="content"]');
+            
+            if (titleField && !titleField.value.trim()) {
+                e.preventDefault();
+                alert('Please enter a title for your post.');
+                titleField.focus();
+                return false;
+            }
+            
+            if (contentField && (!contentField.value.trim() || contentField.value.trim().length < 10)) {
+                e.preventDefault();
+                alert('Please enter content for your post (at least 10 characters).');
+                contentField.focus();
+                return false;
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+

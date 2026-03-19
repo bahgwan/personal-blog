@@ -1,0 +1,377 @@
+/* ===== CSS Variables for Theming ===== */
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-hover: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --text-primary: #e9ecef;
+    --text-secondary: #adb5bd;
+    --border-color: #495057;
+    --card-bg: #2d2d2d;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-hover: rgba(0, 0, 0, 0.5);
+}
+
+/* ===== General Styles ===== */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #0d6efd;
+}
+
+/* ===== Navbar ===== */
+.custom-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%) !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    padding: 1rem 0;
+}
+
+.custom-header .navbar-brand {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #fff !important;
+}
+
+.custom-header .nav-link {
+    font-weight: 500;
+    color: rgba(255,255,255,0.9) !important;
+    transition: color 0.2s ease;
+}
+
+.custom-header .nav-link:hover {
+    color: #fff !important;
+}
+
+/* ===== Hero Section ===== */
+.hero-section {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    padding: 4rem 0;
+    border-radius: 15px;
+    margin-top: 2rem;
+}
+
+.hero-section h1 {
+    color: var(--text-primary);
+}
+
+/* ===== Section Titles ===== */
+.section-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    border-bottom: 3px solid #0d6efd;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+/* ===== Cards ===== */
+.card {
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--shadow-hover);
+}
+
+.post-card {
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px var(--shadow-hover);
+}
+
+.post-card .card-title a {
+    color: var(--text-primary);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.post-card .card-title a:hover {
+    color: #0d6efd !important;
+}
+
+/* ===== Category Cards ===== */
+.category-card .card {
+    transition: all 0.3s ease;
+}
+
+.category-card .card:hover {
+    transform: scale(1.05);
+    background-color: #0d6efd;
+    color: white;
+}
+
+.category-card .card:hover .text-primary {
+    color: white !important;
+}
+
+/* ===== Post Content ===== */
+.post-content {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--text-primary);
+}
+
+.post-content p {
+    margin-bottom: 1.5rem;
+}
+
+/* ===== Forms ===== */
+.form-control, .form-select {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* ===== Buttons ===== */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+/* ===== Footer ===== */
+.footer-custom {
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    margin-top: auto;
+}
+
+.footer-custom a {
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+}
+
+.footer-custom a:hover {
+    color: #0d6efd;
+}
+
+.social-links a {
+    transition: transform 0.2s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.2);
+    color: #0d6efd !important;
+}
+
+/* ===== Sidebar ===== */
+.sidebar-content .card {
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-content .list-group-item {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.sidebar-content .list-group-item a {
+    color: var(--text-primary);
+}
+
+.sidebar-content .list-group-item:hover {
+    background-color: var(--bg-secondary);
+}
+
+/* ===== Comments ===== */
+.comment-item {
+    padding-bottom: 1rem;
+}
+
+.comment-item:last-child {
+    border-bottom: none !important;
+}
+
+/* ===== Social Share ===== */
+.social-share .btn {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ===== Pagination ===== */
+.pagination .page-link {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* ===== Badges ===== */
+.badge {
+    font-weight: 500;
+    padding: 0.4em 0.8em;
+}
+
+/* ===== Alerts ===== */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+/* ===== Breadcrumb ===== */
+.breadcrumb {
+    background-color: var(--bg-secondary);
+}
+
+.breadcrumb-item a {
+    color: var(--text-secondary);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-primary);
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 0;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .custom-header .navbar-brand {
+        font-size: 1.4rem;
+    }
+    
+    .post-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+    
+    .btn-lg {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+/* ===== Dark Mode Specific Adjustments ===== */
+[data-theme="dark"] .card {
+    border-color: #495057;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #2d2d2d;
+    border-color: #495057;
+    color: #e9ecef;
+}
+
+[data-theme="dark"] .list-group-item {
+    background-color: #2d2d2d;
+    border-color: #495057;
+}
+
+[data-theme="dark"] .breadcrumb {
+    background-color: #2d2d2d;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.post-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ===== Utility Classes ===== */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.bg-light {
+    background-color: var(--bg-secondary) !important;
+}
+
+.border {
+    border-color: var(--border-color) !important;
+}

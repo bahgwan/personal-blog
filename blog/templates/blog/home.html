@@ -1,0 +1,208 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Home - Personal Blog{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+{% if featured_posts %}
+<section class="hero-section mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-3">Welcome to Personal Blog</h1>
+                <p class="lead mb-4">Discover amazing stories, insights, and ideas from our community of writers.</p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'blog:post_create' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-pencil-square me-2"></i>Write a Post
+                    </a>
+                    <a href="#featured-posts" class="btn btn-outline-primary btn-lg">Explore</a>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                {% if featured_posts.0.image %}
+                <img src="{{ featured_posts.0.image.url }}" alt="{{ featured_posts.0.title }}" class="img-fluid rounded shadow-lg">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Posts Section -->
+{% if featured_posts %}
+<section id="featured-posts" class="featured-posts mb-5">
+    <div class="container">
+        <h2 class="section-title mb-4">
+            <i class="bi bi-star-fill text-warning me-2"></i>Featured Posts
+        </h2>
+        <div class="row g-4">
+            {% for post in featured_posts %}
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm post-card">
+                    {% if post.image %}
+                    <a href="{{ post.get_absolute_url }}">
+                        <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                    </a>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        {% if post.category %}
+                        <span class="badge bg-primary mb-2">{{ post.category.name }}</span>
+                        {% endif %}
+                        <h5 class="card-title">
+                            <a href="{{ post.get_absolute_url }}" class="text-decoration-none">{{ post.title }}</a>
+                        </h5>
+                        <p class="card-text text-muted flex-grow-1">{{ post.excerpt }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <small class="text-muted">
+                                <i class="bi bi-calendar3 me-1"></i>{{ post.created_at|naturalday }}
+                            </small>
+                            <small class="text-muted">
+                                <i class="bi bi-eye me-1"></i>{{ post.views }}
+                            </small>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endif %}
+
+<!-- Categories Section -->
+{% if categories %}
+<section class="categories-section mb-5">
+    <div class="container">
+        <h2 class="section-title mb-4">
+            <i class="bi bi-folder-fill text-primary me-2"></i>Browse by Category
+        </h2>
+        <div class="row g-3">
+            {% for category in categories %}
+            <div class="col-6 col-md-3 col-lg-2">
+                <a href="{{ category.get_absolute_url }}" class="category-card text-decoration-none">
+                    <div class="card text-center h-100">
+                        <div class="card-body">
+                            <i class="bi bi-folder fs-3 text-primary mb-2"></i>
+                            <h6 class="card-title mb-0">{{ category.name }}</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- All Posts Section -->
+<section class="all-posts-section">
+    <div class="container">
+        <h2 class="section-title mb-4">
+            <i class="bi bi-journal-text text-success me-2"></i>Latest Posts
+        </h2>
+        
+        {% if posts %}
+        <div class="row g-4">
+            {% for post in posts %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card h-100 shadow-sm post-card">
+                    {% if post.image %}
+                    <a href="{{ post.get_absolute_url }}">
+                        <img src="{{ post.image.url }}" class="card-img-top" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                    </a>
+                    {% else %}
+                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex gap-2 mb-2">
+                            {% if post.category %}
+                            <span class="badge bg-primary">{{ post.category.name }}</span>
+                            {% endif %}
+                            {% if post.featured %}
+                            <span class="badge bg-warning text-dark">Featured</span>
+                            {% endif %}
+                        </div>
+                        <h5 class="card-title">
+                            <a href="{{ post.get_absolute_url }}" class="text-decoration-none">{{ post.title|truncatewords:10 }}</a>
+                        </h5>
+                        <p class="card-text text-muted flex-grow-1">{{ post.excerpt|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <div>
+                                {% if post.author %}
+                                <small class="text-muted">
+                                    <i class="bi bi-person me-1"></i>{{ post.author.username }}
+                                </small>
+                                {% endif %}
+                                <small class="text-muted ms-2">
+                                    <i class="bi bi-calendar3 me-1"></i>{{ post.created_at|naturalday }}
+                                </small>
+                            </div>
+                            <small class="text-muted">
+                                <i class="bi bi-eye me-1"></i>{{ post.views }}
+                            </small>
+                        </div>
+                        {% if post.tags.all %}
+                        <div class="mt-2">
+                            {% for tag in post.tags.all|slice:":3" %}
+                            <a href="{{ tag.get_absolute_url }}" class="badge bg-secondary text-decoration-none me-1">#{{ tag.name }}</a>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if posts.has_other_pages %}
+        <nav aria-label="Page navigation" class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if posts.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ posts.previous_page_number }}">Previous</a>
+                </li>
+                {% endif %}
+                
+                {% for num in posts.paginator.page_range %}
+                {% if posts.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% elif num > posts.number|add:'-3' and num < posts.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
+                
+                {% if posts.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ posts.next_page_number }}">Next</a>
+                </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-journal-text text-muted" style="font-size: 4rem;"></i>
+            <h4 class="mt-3 text-muted">No posts yet</h4>
+            <p class="text-muted">Be the first to share something amazing!</p>
+            {% if user.is_authenticated %}
+            <a href="{% url 'blog:post_create' %}" class="btn btn-primary mt-3">
+                <i class="bi bi-plus-circle me-2"></i>Create Your First Post
+            </a>
+            {% else %}
+            <a href="{% url 'blog:register' %}" class="btn btn-primary mt-3">Register to Create Posts</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
